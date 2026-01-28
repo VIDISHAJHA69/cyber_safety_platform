@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Digi SHE-ild</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-inner" style="max-width: 100%; padding: 0 2rem;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V13C3 18.5228 6.94279 23.3283 12 24C17.0572 23.3283 21 18.5228 21 13V7L12 2Z"
+                            fill="var(--color-accent-primary)" />
+                    </svg>
+                </div>
+                <span>Digi SHE-ild</span>
+            </a>
+            <div class="cta-group">
+                <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;"
+                    onclick="toggleTheme()">🔔 <span id="notif-badge"
+                        style="display:none; width:8px; height:8px; background:red; border-radius:50%; position:absolute; top:5px; right:5px;"></span></button>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #333; overflow: hidden; cursor: pointer;"
+                    onclick="alert('Profile Settings coming soon!')">
+                    <img src="https://ui-avatars.com/api/?name=Ananya+S&background=random" alt="User"
+                        style="width: 100%; height: 100%;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-body">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebarui-menu">
+                <li class="sidebarui-item" onclick="window.location.href='index.html'">
+                    <span>🏠</span> Home
+                </li>
+                <li class="sidebarui-item active" data-view="dashboard">
+                    <span>📊</span> Dashboard
+                </li>
+                <li class="sidebarui-item" data-view="reports">
+                    <span>🚨</span> Reports
+                </li>
+                <li class="sidebarui-item" data-view="analytics">
+                    <span>📈</span> Analytics
+                </li>
+                <li class="sidebarui-item" data-view="she-guard">
+                    <span>🛡️</span> SHE-guard
+                </li>
+                <li class="sidebarui-item" data-view="vault">
+                    <span>🔐</span> Evidence Vault
+                </li>
+                <li class="sidebarui-item" data-view="legal">
+                    <span>⚖️</span> Legal Aid
+                </li>
+                <li class="sidebarui-item" data-view="wellness">
+                    <span>🧠</span> Wellness
+                </li>
+                <li class="sidebarui-item" data-view="sakhi">
+                    <span>🤖</span> Sakhi AI
+                </li>
+                <li class="sidebarui-item" data-view="settings" style="margin-top: auto;">
+                    <span>⚙️</span> Settings
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-dashboard">
+            <div class="fw-header">
+                <div>
+                    <h2 id="page-title">Welcome back, Ananya 👋</h2>
+                    <p id="page-subtitle" style="color: var(--color-text-muted);">Your digital safety perimeter is
+                        active.</p>
+                </div>
+                <div class="risk-badge risk-low" id="risk-status">
+                    ● Risk Level: LOW
+                </div>
+            </div>
+
+            <!-- VIEW: DASHBOARD (Default) -->
+            <div id="view-dashboard" class="view-section active">
+                <div class="widget-grid">
+                    <!-- SHE-guard Widget -->
+                    <div class="stat-card"
+                        style="background: linear-gradient(160deg, #1f121b 0%, #121212 100%); border-color: rgba(255, 45, 85, 0.2);">
+                        <h3>SHE-guard Pro <span style="font-size: 1.2rem;">🛡️</span></h3>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                            <span style="color: #ddd;">Active Protection</span>
+                            <input type="checkbox" class="she-guard-toggle-btn" checked title="Toggle SHE-guard">
+                        </div>
+                    </div>
+
+                    <!-- Active Incidents -->
+                    <div class="stat-card">
+                        <h3>Active Reports <span>📂</span></h3>
+                        <div class="stat-value">0</div>
+                        <div class="stat-trend">Everything looks good</div>
+                    </div>
+
+                    <!-- Evidence Storage -->
+                    <div class="stat-card">
+                        <h3>Evidence Vault <span>🔐</span></h3>
+                        <div class="stat-value">12<span style="font-size: 1rem; color: #777;"> files</span></div>
+                        <p style="font-size: 0.85rem; color: #777;">Last report saved 2h ago</p>
+                    </div>
+
+                    <!-- Report Button -->
+                    <div class="stat-card"
+                        style="display: flex; align-items: center; justify-content: center; background: rgba(255, 45, 85, 0.05); border: 2px dashed rgba(255, 45, 85, 0.3); grid-column: span 1; cursor: pointer; transition: 0.2s;"
+                        onmouseover="this.style.background='rgba(255,45,85,0.1)'"
+                        onmouseout="this.style.background='rgba(255,45,85,0.05)'"
+                        onclick="window.location.href='dashboard.html?view=reports'">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--color-accent-primary);">+
+                            </div>
+                            <h4 style="color: var(--color-accent-primary);">Report New Incident</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem;">Recent Activity</h3>
+                <div class="bento-grid" style="grid-template-columns: 1fr; gap: 1rem; max-width: 100%;">
+                    <div class="bento-card"
+                        style="padding: 1rem 1.5rem; min-height: auto; flex-direction: row; align-items: center;">
+                        <div class="icon-sm" style="background: rgba(0, 242, 234, 0.1); color: var(--color-tech-cyan);">
+                            👁️</div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 1rem; margin: 0;">Social Media Scan Completed</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">No new threats detected on connected accounts.</p>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #555;">10m ago</span>
+                    </div>
+
+                    <div class="bento-card"
+                        style="padding: 1rem 1.5rem; min-height: auto; flex-direction: row; align-items: center;">
+                        <div class="icon-sm"
+                            style="background: rgba(255, 159, 67, 0.1); color: var(--color-accent-secondary);">📸</div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 1rem; margin: 0;">Evidence Auto-Saved</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">Screenshot from Instagram securely vaulted.</p>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #555;">2h ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: REPORTS -->
+            <div id="view-reports" class="view-section" style="display: none;">
+                <div class="fw-header"
+                    style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Complaint History</h3>
+                        <p style="color: #777;">Track the status of your reported incidents and investigations.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='dashboard.html?view=file-report'">+
+                        New
+                        Report</button>
+                </div>
+
+                <!-- Cases Table Container -->
+                <div
+                    style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden;">
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                            <thead>
+                                <tr
+                                    style="background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: left; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Case ID</th>
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: left; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Incident Type</th>
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: left; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Platform</th>
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: left; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Date & Time</th>
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: left; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Status</th>
+                                    <th
+                                        style="padding: 1rem 1.5rem; text-align: right; font-size: 0.85rem; color: #aaa; font-weight: 500;">
+                                        Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Case 1 -->
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                                    <td style="padding: 1rem 1.5rem; color: #fff; font-family: monospace;">#CASE-2026-89
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="font-weight: 500; color: #fff;">Cyber Stalking</div>
+                                        <div style="font-size: 0.8rem; color: #777;">Recurring DMs from unknown user
+                                        </div>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span class="badge-pill"
+                                            style="background: rgba(255, 45, 85, 0.15); color: #ff2d55; border: none;">Instagram</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; color: #ccc; font-size: 0.9rem;">
+                                        24 Jan '26 <br> <span style="font-size: 0.8rem; color: #555;">14:30 PM</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span
+                                            style="background: rgba(255, 159, 67, 0.2); color: #ff9f43; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; border: 1px solid rgba(255, 159, 67, 0.3);">Investigation</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; text-align: right;">
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Details</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Case 2 -->
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                                    <td style="padding: 1rem 1.5rem; color: #fff; font-family: monospace;">#CASE-2026-42
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="font-weight: 500; color: #fff;">Impersonation</div>
+                                        <div style="font-size: 0.8rem; color: #777;">Fake profile using my photos</div>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span class="badge-pill"
+                                            style="background: rgba(29, 161, 242, 0.15); color: #1da1f2; border: none;">Twitter
+                                            / X</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; color: #ccc; font-size: 0.9rem;">
+                                        20 Jan '26 <br> <span style="font-size: 0.8rem; color: #555;">09:15 AM</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span
+                                            style="background: rgba(40, 200, 64, 0.2); color: #28c840; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; border: 1px solid rgba(40, 200, 64, 0.3);">Resolved</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; text-align: right;">
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View Report</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Case 3 -->
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                                    <td style="padding: 1rem 1.5rem; color: #fff; font-family: monospace;">#CASE-2026-15
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <div style="font-weight: 500; color: #fff;">Abusive Comments</div>
+                                        <div style="font-size: 0.8rem; color: #777;">Hate speech on public post</div>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span class="badge-pill"
+                                            style="background: rgba(255, 0, 0, 0.15); color: #ff4444; border: none;">YouTube</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; color: #ccc; font-size: 0.9rem;">
+                                        15 Jan '26 <br> <span style="font-size: 0.8rem; color: #555;">18:45 PM</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem;">
+                                        <span
+                                            style="background: rgba(255, 255, 255, 0.1); color: #aaa; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; border: 1px solid rgba(255, 255, 255, 0.1);">Closed</span>
+                                    </td>
+                                    <td style="padding: 1rem 1.5rem; text-align: right;">
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Archive</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination / Info -->
+                <div style="margin-top: 1rem; color: #555; font-size: 0.85rem; text-align: center;">
+                    Showing 3 of 3 recent records. <a href="#" style="color: var(--color-accent-primary);">View All
+                        History</a>
+                </div>
+            </div>
+
+            <!-- VIEW: ANALYTICS -->
+            <div id="view-analytics" class="view-section" style="display: none;">
+                <div class="she-header" style="margin-bottom: 2rem;">
+                    <div>
+                        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Safety Analytics</h2>
+                        <p style="color: #aaa;">Real-time data visualization of your digital safety ecosystem.</p>
+                    </div>
+                </div>
+
+                <!-- Graphs Grid -->
+                <div class="she-dashboard-grid" style="grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+
+                    <!-- 1. Abuse Trend (Line) -->
+                    <div class="glass-panel" style="grid-column: span 2;">
+                        <h3 style="margin-bottom: 1rem;">Abuse Trend Analysis</h3>
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="abuseTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 2. Threat Distribution (Donut) -->
+                    <div class="glass-panel">
+                        <h3 style="margin-bottom: 1rem;">Threat Distribution</h3>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="threatTypeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 3. Risk Gauge (Meter) -->
+                    <div class="glass-panel"
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <h3 style="margin-bottom: 1rem; width: 100%;">Current Risk Score</h3>
+                        <div style="height: 200px; position: relative; width: 100%;">
+                            <canvas id="riskGaugeChart"></canvas>
+                        </div>
+                        <div id="risk-score-text"
+                            style="font-size: 2rem; font-weight: bold; color: #32D74B; margin-top: -20px;">Safe</div>
+                    </div>
+
+                    <!-- 4. Case Status (Bar) -->
+                    <div class="glass-panel">
+                        <h3 style="margin-bottom: 1rem;">Case Status Breakdown</h3>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="caseStatusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 5. Digi SHE-ild Impact (Comparison) -->
+                    <div class="glass-panel">
+                        <h3 style="margin-bottom: 1rem;">Protection Impact</h3>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="impactChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 6. Mass Harassment Heatmap (Admin) -->
+                    <div class="glass-panel" style="grid-column: span 2;">
+                        <h3 style="margin-bottom: 1rem;">Harassment Activity Heatmap</h3>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="massHarassmentChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW: FILE REPORT (WIZARD REDESIGN) -->
+            <div id="view-file-report" class="view-section" style="display: none;">
+                <!-- Wizard Header -->
+                <div class="fw-header" style="margin-bottom: 1.5rem; justify-content: flex-start; gap: 2rem;">
+                    <button onclick="window.location.href='dashboard.html?view=reports'" class="btn btn-outline"
+                        style="padding: 0.5rem 1rem; font-size: 0.8rem;">← Exit</button>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 0.2rem;">Secure Incident Report</h3>
+                        <div class="progress-container"
+                            style="background: rgba(255,255,255,0.1); height: 4px; border-radius: 2px; width: 100%; max-width: 300px;">
+                            <div id="report-progress"
+                                style="background: var(--color-accent-primary); height: 100%; width: 16%; transition: width 0.3s; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <p id="step-indicator" style="font-size: 0.75rem; color: #777; margin-top: 0.3rem;">Step 1 of 6:
+                            Incident Type</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel"
+                    style="padding: 0; max-width: 800px; overflow: hidden; position: relative; min-height: 500px;">
+                    <form id="report-wizard-form" onsubmit="event.preventDefault();">
+
+                        <!-- STEP 1: Incident Type -->
+                        <div class="wizard-step active" id="step-1">
+                            <div style="padding: 2rem;">
+                                <h2 style="margin-bottom: 1.5rem;">What happened?</h2>
+                                <p style="color: #ccc; margin-bottom: 2rem;">Select the category that best describes the
+                                    incident.</p>
+                                <div class="selection-grid">
+                                    <label class="selection-card">
+                                        <input type="radio" name="accident-type" value="Cyber Stalking" checked>
+                                        <div class="card-content">
+                                            <span style="font-size: 2rem;">👁️</span>
+                                            <h3>Cyber Stalking</h3>
+                                            <p>Repeated unwanted monitoring or contact.</p>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="accident-type" value="Impersonation">
+                                        <div class="card-content">
+                                            <span style="font-size: 2rem;">🎭</span>
+                                            <h3>Impersonation</h3>
+                                            <p>Fake profile or catfishing.</p>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="accident-type" value="Harassment">
+                                        <div class="card-content">
+                                            <span style="font-size: 2rem;">💬</span>
+                                            <h3>Harassment</h3>
+                                            <p>Abusive messages, comments, or threats.</p>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="accident-type" value="Image Abuse">
+                                        <div class="card-content">
+                                            <span style="font-size: 2rem;">📸</span>
+                                            <h3>Image Abuse</h3>
+                                            <p>Morphed images or non-consensual sharing.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Platform -->
+                        <div class="wizard-step" id="step-2" style="display: none;">
+                            <div style="padding: 2rem;">
+                                <h2 style="margin-bottom: 1.5rem;">Where did this happen?</h2>
+                                <div class="selection-grid">
+                                    <label class="selection-card">
+                                        <input type="radio" name="platform" value="Instagram" checked>
+                                        <div class="card-content">
+                                            <h3>Instagram</h3>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="platform" value="WhatsApp">
+                                        <div class="card-content">
+                                            <h3>WhatsApp</h3>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="platform" value="Twitter/X">
+                                        <div class="card-content">
+                                            <h3>Twitter / X</h3>
+                                        </div>
+                                    </label>
+                                    <label class="selection-card">
+                                        <input type="radio" name="platform" value="Other">
+                                        <div class="card-content">
+                                            <h3>Other</h3>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Evidence -->
+                        <div class="wizard-step" id="step-3" style="display: none;">
+                            <div style="padding: 2rem;">
+                                <h2 style="margin-bottom: 0.5rem;">Secure Evidence</h2>
+                                <p style="color: #ccc; margin-bottom: 2rem;">Upload screenshots or recordings. Metadata
+                                    will be auto-captured.</p>
+
+                                <div
+                                    style="border: 2px dashed rgba(255,255,255,0.2); padding: 3rem; text-align: center; border-radius: 12px; margin-bottom: 1.5rem; background: rgba(0,0,0,0.2);">
+                                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📂</span>
+                                    <p>Drag files here or click to browse</p>
+                                    <p style="font-size: 0.8rem; color: #777; margin-top: 0.5rem;">Supported: JPG, PNG,
+                                        MP4 (Max 50MB)</p>
+                                </div>
+
+                                <div class="trust-badge"
+                                    style="display: inline-flex; gap: 0.5rem; background: rgba(50, 215, 75, 0.1); color: #32D74B; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem;">
+                                    <span>🔒</span> Evidence is encrypted & deemed admissible
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: Details (AI) -->
+                        <div class="wizard-step" id="step-4" style="display: none;">
+                            <div style="padding: 2rem;">
+                                <h2 style="margin-bottom: 1rem;">Incident Details</h2>
+                                <textarea id="incident-desc" placeholder="Describe what happened..."
+                                    style="width: 100%; height: 150px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; resize: none; margin-bottom: 1rem;"></textarea>
+
+                                <div
+                                    style="background: linear-gradient(90deg, rgba(88, 86, 214, 0.1), rgba(0,0,0,0)); border-left: 3px solid #5856D6; padding: 1rem;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <h4 style="margin: 0; color: #5856D6;">✨ AI Summary Preview</h4>
+                                        <span class="badge-pill" style="font-size: 0.7rem;">Auto-Generated</span>
+                                    </div>
+                                    <p style="font-size: 0.9rem; color: #ccc; font-style: italic;">"User reports cyber
+                                        stalking incidents on Instagram involving repeated unwanted messages..."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 5: Safety -->
+                        <div class="wizard-step" id="step-5" style="display: none;">
+                            <div style="padding: 2rem;">
+                                <h2 style="margin-bottom: 1rem;">Immediate Safety</h2>
+                                <div class="stat-card"
+                                    style="margin-bottom: 1rem; flex-direction: row; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">🛡️</div>
+                                    <div style="flex: 1;">
+                                        <h3>Activate SHE-Guard?</h3>
+                                        <p style="font-size: 0.85rem; color: #aaa;">Immediately filter comments and
+                                            restrict DMs from unknown users.</p>
+                                    </div>
+                                    <input type="checkbox" class="she-guard-toggle-btn" checked>
+                                </div>
+                                <div class="stat-card"
+                                    style="flex-direction: row; align-items: center; gap: 1rem; border-color: #FF453A;">
+                                    <div style="font-size: 2rem;">🆘</div>
+                                    <div style="flex: 1;">
+                                        <h3>Escalate to Authorities?</h3>
+                                        <p style="font-size: 0.85rem; color: #aaa;">Flag this report for immediate
+                                            police attention.</p>
+                                    </div>
+                                    <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 6: Success -->
+                        <div class="wizard-step" id="step-6"
+                            style="display: none; text-align: center; padding: 4rem 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                            <h2>Report Submitted Securely</h2>
+                            <p style="color: #aaa; margin-bottom: 2rem;">Your Case ID is
+                                <strong>#CASE-2026-100</strong>. We are analyzing the evidence.
+                            </p>
+                            <button class="btn btn-primary"
+                                onclick="window.location.href='dashboard.html?view=reports'">View Case Status</button>
+                        </div>
+
+                        <!-- Navigation Footer -->
+                        <div class="wizard-footer"
+                            style="padding: 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between;">
+                            <button type="button" id="wiz-prev-btn" class="btn btn-outline"
+                                style="visibility: hidden;">Back</button>
+                            <button type="button" id="wiz-next-btn" class="btn btn-primary">Next Step →</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- VIEW: SHE-GUARD -->
+            <div id="view-she-guard" class="view-section" style="display: none;">
+                <!-- Header -->
+                <div class="she-header"
+                    style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <span style="font-size: 2rem;">🛡️</span>
+                            <h2
+                                style="font-size: 2.5rem; background: linear-gradient(to right, #fff, #ccc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0;">
+                                SHE-Guard</h2>
+                        </div>
+                        <p style="color: #aaa; font-size: 1rem;">Intelligent Protection System • <span
+                                style="color: #32D74B;">● Active & Monitoring</span></p>
+                    </div>
+                    <div class="trust-badge" style="display: flex; gap: 1rem;">
+                        <span class="badge-pill"
+                            style="border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);">🔒
+                            End-to-End Encrypted</span>
+                        <span class="badge-pill"
+                            style="border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);">⚖️
+                            Legal Compliant</span>
+                    </div>
+                </div>
+
+                <!-- Main Protection Dashboard -->
+                <div class="she-dashboard-grid"
+                    style="display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 1.5rem;">
+
+                    <!-- 1. Protection Status (Large) -->
+                    <div class="glass-panel she-card-large"
+                        style="grid-column: span 2; display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden; background: linear-gradient(145deg, rgba(255, 45, 85, 0.05), rgba(0,0,0,0));">
+                        <div style="z-index: 2;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Protection Status: <span
+                                    style="color: #32D74B;">Optimal</span></h3>
+                            <p style="color: #ccc; max-width: 400px; line-height: 1.6;">SHE-Guard is actively monitoring
+                                your social channels. No immediate threats detected in the last 24 hours.</p>
+                            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                                <div class="stat-mini">
+                                    <span style="display: block; font-size: 1.5rem; font-weight: bold;">0</span>
+                                    <span style="font-size: 0.8rem; color: #777;">Threats</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span style="display: block; font-size: 1.5rem; font-weight: bold;">24/7</span>
+                                    <span style="font-size: 0.8rem; color: #777;">Uptime</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Shield Animation Container -->
+                        <div class="shield-anim-container"
+                            style="position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring delay"></div>
+                            <span style="font-size: 4rem; z-index: 2;">🛡️</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Harassment Intensity Meter -->
+                    <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: center;">
+                        <h4
+                            style="color: #aaa; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem;">
+                            Threat Intensity</h4>
+                        <div class="meter-container"
+                            style="display: flex; gap: 4px; height: 12px; margin-bottom: 1rem;">
+                            <div class="meter-bar active"
+                                style="flex: 1; background: #32D74B; border-radius: 4px 0 0 4px; opacity: 1;"></div>
+                            <div class="meter-bar" style="flex: 1; background: #FFD60A; opacity: 0.2;"></div>
+                            <div class="meter-bar"
+                                style="flex: 1; background: #FF453A; border-radius: 0 4px 4px 0; opacity: 0.2;"></div>
+                        </div>
+                        <p style="text-align: right; color: #32D74B; font-weight: bold;">Low Risk</p>
+                        <p style="font-size: 0.8rem; color: #555; margin-top: 0.5rem;">AI Barometer based on comment
+                            sentiment.</p>
+                    </div>
+
+                    <!-- 3. Safe Mode Controls -->
+                    <div class="glass-panel"
+                        style="grid-column: span 3; display: flex; justify-content: space-around; align-items: center; padding: 2.5rem 2rem;">
+                        <div class="control-item" style="text-align: center;">
+                            <button class="icon-btn-lg"
+                                style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 1.8rem; cursor: pointer; transition: 0.3s;">🔇</button>
+                            <span style="display: block; margin-top: 0.8rem; font-weight: 500;">Mute Abusers</span>
+                        </div>
+                        <div class="control-item" style="text-align: center;">
+                            <button class="icon-btn-lg active-glow"
+                                style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255, 45, 85, 0.2); border: 1px solid #FF2D55; font-size: 1.8rem; cursor: pointer; transition: 0.3s; box-shadow: 0 0 20px rgba(255, 45, 85, 0.3);">🤖</button>
+                            <span style="display: block; margin-top: 0.8rem; font-weight: 500;">Auto-Filter</span>
+                        </div>
+                        <div class="control-item" style="text-align: center;">
+                            <button class="icon-btn-lg"
+                                style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 1.8rem; cursor: pointer; transition: 0.3s;">🔒</button>
+                            <span style="display: block; margin-top: 0.8rem; font-weight: 500;">Lockdown</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Mass Detection & Priority -->
+                    <div class="glass-panel" style="grid-column: span 1;">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-size: 1.5rem;">📡</span>
+                            <h4 style="margin: 0;">Mass Detection</h4>
+                        </div>
+                        <p style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;">0</p>
+                        <p style="color: #777; font-size: 0.9rem;">Coordinated attacks detected in real-time.</p>
+                    </div>
+
+                    <div class="glass-panel"
+                        style="grid-column: span 2; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, rgba(255, 45, 85, 0.1), rgba(0,0,0,0)); border-left: 4px solid #FF2D55;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Emergency Protocol 🆘</h3>
+                            <p style="color: #ccc; font-size: 0.95rem;">Feeling unsafe? Trigger immediate protective
+                                measures.</p>
+                        </div>
+                        <button class="btn btn-primary"
+                            style="background: #FF2D55; color: white; border: none; padding: 1rem 2rem; font-size: 1rem; box-shadow: 0 4px 20px rgba(255, 45, 85, 0.4);">ACTIVATE
+                            NOW</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: VAULT -->
+            <div id="view-vault" class="view-section" style="display: none;">
+
+                <div class="fw-header"
+                    style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Evidence Vault 🔐</h3>
+                        <p style="color: #777;">Securely store screenshots, chats, and recordings with tamper-proof
+                            metadata.</p>
+                    </div>
+                    <button class="btn btn-primary"
+                        onclick="alert('Upload functionality would open file picker here.')">+ Add New
+                        Evidence</button>
+                </div>
+
+                <div class="bento-grid"
+                    style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+
+                    <!-- Evidence Item 1 -->
+                    <div class="bento-card"
+                        style="padding: 1.5rem; min-height: auto; align-items: flex-start; justify-content: flex-start;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 1rem;">
+                            <div class="badge-pill" style="background: rgba(255, 45, 85, 0.2); color: #ff2d55;">
+                                Instagram</div>
+                            <span style="font-size: 0.8rem; color: #555;">24 Jan '25 • 14:30</span>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <div
+                                style="font-size: 2rem; background: #222; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px;">
+                                �️</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin: 0;">Screenshot_DM_Threat.png</h4>
+                                <span style="font-size: 0.75rem; color: #777;">1.2 MB • Verified Metadata</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 1rem; line-height: 1.5;">
+                            Screenshot of direct message request containing abusive language. User handle:
+                            @unknown_user_123.
+                        </p>
+
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">View</button>
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">Download</button>
+                        </div>
+                    </div>
+
+                    <!-- Evidence Item 2 -->
+                    <div class="bento-card"
+                        style="padding: 1.5rem; min-height: auto; align-items: flex-start; justify-content: flex-start;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 1rem;">
+                            <div class="badge-pill" style="background: rgba(37, 211, 102, 0.2); color: #25D366;">
+                                WhatsApp</div>
+                            <span style="font-size: 0.8rem; color: #555;">22 Jan '25 • 09:15</span>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <div
+                                style="font-size: 2rem; background: #222; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px;">
+                                �</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin: 0;">Chat_Export_Log.pdf</h4>
+                                <span style="font-size: 0.75rem; color: #777;">4.5 MB • Verified Metadata</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 1rem; line-height: 1.5;">
+                            Exported chat history showing repeated harassment over 3 days. Includes sender's phone
+                            number.
+                        </p>
+
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">View</button>
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">Download</button>
+                        </div>
+                    </div>
+
+                    <!-- Evidence Item 3 -->
+                    <div class="bento-card"
+                        style="padding: 1.5rem; min-height: auto; align-items: flex-start; justify-content: flex-start;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 1rem;">
+                            <div class="badge-pill" style="background: rgba(29, 161, 242, 0.2); color: #1DA1F2;">
+                                Twitter/X</div>
+                            <span style="font-size: 0.8rem; color: #555;">20 Jan '25 • 18:45</span>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <div
+                                style="font-size: 2rem; background: #222; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px;">
+                                🔗</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin: 0;">Tweet_URL_Archive.html</h4>
+                                <span style="font-size: 0.75rem; color: #777;">0.3 MB • Verified Metadata</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 1rem; line-height: 1.5;">
+                            Saved webpage of a defamatory tweet before it was deleted.
+                        </p>
+
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">View</button>
+                            <button class="btn btn-outline"
+                                style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">Download</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW: LEGAL -->
+            <div id="view-legal" class="view-section" style="display: none;">
+
+                <!-- Emergency Contacts Section -->
+                <h3 style="margin-bottom: 1.5rem;">🚨 Emergency Help & Cyber Cells</h3>
+                <div class="widget-grid" style="margin-bottom: 3rem;">
+
+                    <div class="stat-card"
+                        style="border-color: rgba(255, 59, 48, 0.4); background: rgba(255, 59, 48, 0.05);">
+                        <h3>National Cyber Crime <span style="font-size: 1.5rem;">👮🏽‍♂️</span></h3>
+                        <p style="color: #ccc; margin: 0.5rem 0;">Reporting Portal Helpline</p>
+                        <a href="tel:1930" class="btn btn-primary"
+                            style="width: 100%; justify-content: center; background: #FF3B30; margin-top: 1rem;">
+                            📞 Dial 1930
+                        </a>
+                    </div>
+
+                    <div class="stat-card"
+                        style="border-color: rgba(255, 45, 85, 0.4); background: rgba(255, 45, 85, 0.05);">
+                        <h3>Women's Helpline <span style="font-size: 1.5rem;">👩</span></h3>
+                        <p style="color: #ccc; margin: 0.5rem 0;">Domestic Abuse & Safety</p>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <a href="tel:1091" class="btn btn-primary" style="flex: 1; justify-content: center;">📞
+                                1091</a>
+                            <a href="tel:181" class="btn btn-primary" style="flex: 1; justify-content: center;">📞
+                                181</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Local Police Station <span style="font-size: 1.5rem;">🚓</span></h3>
+                        <p style="color: #ccc; margin: 0.5rem 0;">Immediate Emergency Response</p>
+                        <a href="tel:112" class="btn btn-outline"
+                            style="width: 100%; justify-content: center; margin-top: 1rem; border-color: white;">
+                            📞 Dial 112 (All-in-One)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Legal Tools -->
+                <div class="stat-card"
+                    style="margin-bottom: 3rem; background: linear-gradient(90deg, #1A1A1A 0%, #111 100%);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3><span style="font-size: 1.5rem; margin-right: 0.5rem;">⚖️</span> AI Legal Assistant
+                            </h3>
+                            <p style="color: #777; margin-top: 0.5rem; max-width: 600px;">Generate a formal
+                                cease-and-desist letter or draft a police complaint (FIR) based on Indian Cyber Laws
+                                (IT
+                                Act 2000). Our AI formats it correctly for authorities.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="alert('Legal drafting tool loading...')">Start New
+                            Draft</button>
+                    </div>
+                </div>
+
+                <!-- FAQs Accordion -->
+                <h3 style="margin-bottom: 1.5rem;">🛡️ Know Your Rights (Indian Laws)</h3>
+                <div class="bento-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+
+                    <div class="bento-card" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                            <div class="badge-pill">Section 66E (IT Act)</div>
+                            <h4 style="margin: 0;">Privacy Violation</h4>
+                        </div>
+                        <p style="font-size: 0.9rem;">Capturing, publishing, or transmitting images of a private
+                            area of
+                            any person without their consent is a punishable offense. <br><strong
+                                style="color: white;">Penalty: Up to 3 years imprisonment or ₹2 Lakh fine.</strong>
+                        </p>
+                    </div>
+
+                    <div class="bento-card" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                            <div class="badge-pill">Section 67 (IT Act)</div>
+                            <h4 style="margin: 0;">Obscene Content</h4>
+                        </div>
+                        <p style="font-size: 0.9rem;">Publishing or transmitting generic obscene material
+                            electronically.<br><strong style="color: white;">Penalty: Up to 3-5 years imprisonment &
+                                ₹5-10 Lakh fine.</strong></p>
+                    </div>
+
+                    <div class="bento-card" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                            <div class="badge-pill">Section 354D (IPC)</div>
+                            <h4 style="margin: 0;">Cyber Stalking</h4>
+                        </div>
+                        <p style="font-size: 0.9rem;">Monitoring the use of internet, email, or electronic
+                            communication
+                            of a woman specifically constitutes stalking.<br><strong style="color: white;">Penalty:
+                                Up
+                                to 3 years imprisonment + Fine.</strong></p>
+                    </div>
+
+                    <div class="bento-card" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                            <div class="badge-pill">Section 509 (IPC)</div>
+                            <h4 style="margin: 0;">Insulting Modesty</h4>
+                        </div>
+                        <p style="font-size: 0.9rem;">Word, gesture from a sight or sound intended to insult the
+                            modesty
+                            of a woman (includes DMs/Comments).<br><strong style="color: white;">Penalty: Up to 1
+                                year
+                                imprisonment.</strong></p>
+                    </div>
+
+                </div>
+
+                <!-- FAQs Section -->
+                <h3 style="margin: 3rem 0 1.5rem;">❔ Common Questions</h3>
+                <div class="faq-container" style="max-width: 800px;">
+
+                    <details class="faq-item">
+                        <summary class="faq-question">How do I file a cyber crime complaint in India?</summary>
+                        <div class="faq-answer">
+                            You can file a complaint online at <strong>cybercrime.gov.in</strong> (National Cyber
+                            Crime
+                            Reporting Portal). You can also visit your nearest local police station or Cyber Cell.
+                            Our
+                            'Report Incident' tool helps you organize the evidence needed for this filing.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Can I report anonymously?</summary>
+                        <div class="faq-answer">
+                            Yes. on the National Portal (cybercrime.gov.in), you can select the "Report Anonymously"
+                            option, especially for crimes related to Child Sexual Abuse Material (CSAM) or
+                            Rapes/Gang
+                            Rapes. For other complaints, basic details may be required for FIR registration.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">My photos were morphed. What should I do?</summary>
+                        <div class="faq-answer">
+                            1. <strong>Do not delete</strong> the message or post; take screenshots immediately.<br>
+                            2. Report the content on the social media platform using their reporting tool.<br>
+                            3. File a complaint under Section 66E (Privacy Violation) and Section 67 (Obscenity) of
+                            the
+                            IT Act.<br>
+                            4. Use our SHE-Guard feature to block further harassment from that user.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Is online stalking a punishable offense?</summary>
+                        <div class="faq-answer">
+                            Yes, under <strong>Section 354D of the IPC</strong>, monitoring a woman's internet
+                            usage,
+                            email, or any form of electronic communication against her will is a crime punishable by
+                            imprisonment up to 3 years.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">What evidence is accepted in court?</summary>
+                        <div class="faq-answer">
+                            Courts require electronic evidence to be accompanied by a certificate under
+                            <strong>Section 65B of the Indian Evidence Act</strong>. Secure screenshots (with URL
+                            and
+                            timestamps) and unaltered raw files are crucial. Our Evidence Vault is designed to
+                            preserve
+                            metadata for this purpose.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">I'm a victim of 'Sextortion' or blackmail. Help?</summary>
+                        <div class="faq-answer">
+                            1. <strong>Do NOT pay</strong> the ransom. Paying encourages them to ask for more.<br>
+                            2. Deactivate your social media temporarily to cut off contact.<br>
+                            3. Report the profile immediately.<br>
+                            4. File a complaint under Section 384 (Extortion) of IPC and Section 66E/67 of It Act.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Money was deducted from my account (Phishing/Fraud).</summary>
+                        <div class="faq-answer">
+                            <strong>Immediate Action:</strong> Call <strong>1930</strong> immediately. This is the
+                            financial fraud helpline. If reported within the "Golden Hour" (first few hours), there
+                            is a
+                            high chance of freezing the funds before they are siphoned off. Then call your bank to
+                            block
+                            cards.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Someone created a fake profile impersonating me.</summary>
+                        <div class="faq-answer">
+                            This falls under <strong>Section 66C (Identity Theft)</strong> and <strong>Section 66D
+                                (Cheating by Impersonation)</strong> of the IT Act. Punishment can include
+                            imprisonment
+                            up to 3 years. Report the profile to the platform as "Impersonation" and file a police
+                            complaint.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Police station is refusing to take my complaint.</summary>
+                        <div class="faq-answer">
+                            You have the right to file a <strong>Zero FIR</strong> in any police station, regardless
+                            of
+                            where the incident happened. They are legally bound to register it and transfer it to
+                            the
+                            appropriate station later. You can also file online at cybercrime.gov.in.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- VIEW: WELLNESS -->
+            <div id="view-wellness" class="view-section" style="display: none;">
+
+                <div class="fw-header" style="margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Mental Wealth & Recovery</h3>
+                        <p style="color: #777;">You are not alone. Professional help is just a call away.</p>
+                    </div>
+                </div>
+
+                <!-- Helplines Grid -->
+                <div class="widget-grid" style="margin-bottom: 3rem;">
+                    <div class="stat-card"
+                        style="border-color: rgba(40, 200, 64, 0.3); background: rgba(40, 200, 64, 0.05);">
+                        <h3>KIRAN Helpline <span style="font-size: 1.5rem;">🧠</span></h3>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0.5rem 0;">Govt of India (24/7 Mental
+                            Health
+                            Rehab)</p>
+                        <a href="tel:18005990019" class="btn btn-primary"
+                            style="width: 100%; justify-content: center; background: #28C840; margin-top: 1rem;">
+                            📞 1800-599-0019
+                        </a>
+                    </div>
+
+                    <div class="stat-card"
+                        style="border-color: rgba(88, 86, 214, 0.3); background: rgba(88, 86, 214, 0.05);">
+                        <h3>iCALL (TISS) <span style="font-size: 1.5rem;">🗣️</span></h3>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0.5rem 0;">Psychosocial Support (Mon-Sat,
+                            8AM-10PM)</p>
+                        <a href="tel:9152987821" class="btn btn-primary"
+                            style="width: 100%; justify-content: center; background: #5856D6; margin-top: 1rem;">
+                            📞 91529-87821
+                        </a>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Vandrevala Fdn. <span style="font-size: 1.5rem;">🤝</span></h3>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0.5rem 0;">Free Crisis Intervention (24/7)
+                        </p>
+                        <a href="tel:9999666555" class="btn btn-outline"
+                            style="width: 100%; justify-content: center; margin-top: 1rem; border-color: white;">
+                            📞 9999-666-555
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Resources & Articles -->
+                <h3 style="margin-bottom: 1.5rem;">🌱 Trauma Recovery Resources</h3>
+                <div class="bento-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 100%;">
+
+                    <a href="https://nimhans.ac.in/" target="_blank" class="bento-card"
+                        style="flex-direction: row; align-items: center; min-height: auto; text-decoration: none;">
+                        <div class="icon-sm" style="background: #fff; color: #111;">🏥</div>
+                        <div>
+                            <h4 style="margin: 0;">NIMHANS</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">National Institute of Mental Health &
+                                Neurosciences.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.cyberbaap.org/" target="_blank" class="bento-card"
+                        style="flex-direction: row; align-items: center; min-height: auto; text-decoration: none;">
+                        <div class="icon-sm" style="background: #FF9F43; color: #111;">🛡️</div>
+                        <div>
+                            <h4 style="margin: 0;">Cyber BAAP</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">Cyberbullying Awareness, Action and
+                                Prevention.
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="https://scarsusa.com/" target="_blank" class="bento-card"
+                        style="flex-direction: row; align-items: center; min-height: auto; text-decoration: none;">
+                        <div class="icon-sm" style="background: #FF2D55; color: white;">❤️</div>
+                        <div>
+                            <h4 style="margin: 0;">SCARS</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">Society of Citizens Against Relationship
+                                Scams.
+                            </p>
+                        </div>
+                    </a>
+
+                    <div class="bento-card"
+                        style="flex-direction: row; align-items: center; min-height: auto; background: linear-gradient(90deg, #1A1A1A 0%, #111 100%);">
+                        <div class="icon-sm">🧘</div>
+                        <div>
+                            <h4 style="margin: 0;">Box Breathing</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">Inhale (4s) - Hold (4s) - Exhale (4s).</p>
+                        </div>
+                        <button class="btn btn-outline"
+                            style="padding: 0.4rem 0.8rem; font-size: 0.8rem; margin-left: auto;">Start</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW: SAKHI AI CHAT (REDESIGNED) -->
+            <div id="view-sakhi" class="view-section" style="display: none; height: 100%;">
+
+                <!-- Chat Container (Flex Column) -->
+                <div class="glass-panel"
+                    style="padding: 0; display: flex; flex-direction: column; height: calc(100vh - 140px); overflow: hidden; position: relative;">
+
+                    <!-- Chat Header -->
+                    <div
+                        style="padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <!-- Avatar -->
+                            <div
+                                style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #AF52DE, #5856D6); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(175, 82, 222, 0.4);">
+                                <span style="font-size: 1.8rem;">🤖</span>
+                            </div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 1.2rem;">Sakhi AI <span
+                                        style="font-size: 0.8rem; background: rgba(30, 215, 96, 0.2); color: #28c840; padding: 0.2rem 0.5rem; border-radius: 10px; margin-left: 0.5rem;">●
+                                        Online</span></h3>
+                                <p style="margin: 0; font-size: 0.8rem; color: #aaa;">Your Trusted Cyber Safety
+                                    Companion</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode Switcher -->
+                        <div class="mode-switcher"
+                            style="background: rgba(255,255,255,0.1); padding: 0.3rem; border-radius: 30px; display: flex; gap: 0.5rem;">
+                            <button class="mode-btn active" data-mode="emotional"
+                                style="padding: 0.5rem 1rem; border-radius: 20px; border: none; background: rgba(255,255,255,0.1); color: white; cursor: pointer; font-size: 0.85rem; transition: 0.3s;">❤️
+                                Emotional Support</button>
+                            <button class="mode-btn" data-mode="legal"
+                                style="padding: 0.5rem 1rem; border-radius: 20px; border: none; background: transparent; color: #aaa; cursor: pointer; font-size: 0.85rem; transition: 0.3s;">⚖️
+                                Legal Help</button>
+                        </div>
+                    </div>
+
+                    <!-- Trust Note -->
+                    <div
+                        style="background: rgba(88, 86, 214, 0.1); padding: 0.5rem; text-align: center; font-size: 0.75rem; color: #a0a0ff; border-bottom: 1px solid rgba(88, 86, 214, 0.2);">
+                        🔒 Chats are private, encrypted, and anonymous.
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="chat-messages"
+                        style="flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Intro Message -->
+                        <div class="message bot-message" style="display: flex; gap: 1rem; max-width: 80%;">
+                            <div
+                                style="width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                🤖</div>
+                            <div class="message-content"
+                                style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0 16px 16px 16px; border: 1px solid rgba(255,255,255,0.1);">
+                                <p style="margin: 0 0 0.5rem;">Namaste! 🙏 I am Sakhi.</p>
+                                <p style="margin: 0; color: #ccc;">I'm here to listen without judgment or guide
+                                    you through legal steps. How are you feeling right now?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Replies -->
+                    <div id="quick-replies"
+                        style="padding: 0.5rem 1.5rem; display: flex; gap: 0.8rem; overflow-x: auto; scrollbar-width: none;">
+                        <button class="quick-reply-btn">I feel scared 😨</button>
+                        <button class="quick-reply-btn">Someone is blackmailing me 📸</button>
+                        <button class="quick-reply-btn">What are my rights? ⚖️</button>
+                        <button class="quick-reply-btn">Report anonymously 🕵️‍♀️</button>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div
+                        style="padding: 1.5rem; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <input type="text" id="chat-input" placeholder="Type your message..."
+                                style="flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; border-radius: 12px; color: white;">
+                            <button id="send-btn"
+                                style="background: var(--color-accent-primary); border: none; width: 50px; height: 50px; border-radius: 12px; cursor: pointer; font-size: 1.2rem; transition: 0.2s;">➤</button>
+                        </div>
+                        <div style="text-align: center; margin-top: 0.5rem;">
+                            <span style="font-size: 0.7rem; color: #555;">Sakhi can make mistakes. For
+                                emergencies, contact 100 or 1930 immediately.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- VIEW: SETTINGS -->
+            <div id="view-settings" class="view-section" style="display: none;">
+                <div class="stat-card">
+                    <h3>Account Settings</h3>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label class="form-label">Notification Email</label>
+                        <input type="text" class="form-input" value="ananya.s@example.com"
+                            style="width: 100%; margin-top: 0.5rem;">
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./src/dashboard.js"></script>
+    <script src="./src/sakhi.js"></script>
+</body>
+
+</html>

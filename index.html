@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digi SHE-ild | Cyber Safety Ecosystem</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V13C3 18.5228 6.94279 23.3283 12 24C17.0572 23.3283 21 18.5228 21 13V7L12 2Z"
+                            fill="var(--color-accent-primary)" />
+                    </svg>
+                </div>
+                <span>Digi SHE-ild</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#solutions">Solutions</a>
+                <a href="#vault">Evidence Vault</a>
+                <a href="#she-guard">SHE-guard</a>
+                <a href="#support">Support</a>
+            </nav>
+            <div class="cta-group">
+                <a href="#" class="btn btn-ghost">Login</a>
+                <a href="#" class="btn btn-primary">Report Incident</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge-pill">🛡️ AI-Powered Cyber Defense</div>
+                <h1 class="hero-title">Reclaim Your <br><span class="text-gradient">Digital Space.</span></h1>
+                <p class="hero-subtitle">The first unified ecosystem to detect, report, and prosecute cyberbullying and
+                    online harassment. Protecting creators, women, and users with forensic-grade evidence and legal
+                    automation.</p>
+                <div class="hero-actions">
+                    <a href="./dashboard.html" class="btn btn-primary">Get Started</a>
+                    <a href="https://youtu.be/SU3HUAgKBhU?si=vkmv9yxH2b8EtPpa" target="_blank" class="btn btn-outline"
+                        style="margin-left: 1rem;">Watch Demo</a>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <strong>10+</strong>
+                        <span>Safety Tools</span>
+                        <p style="font-size: 0.75rem; color: #666; margin-top: 4px;">From detection to legal aid</p>
+                    </div>
+                    <div class="stat">
+                        <strong>24/7</strong>
+                        <span>Active Monitoring</span>
+                        <p style="font-size: 0.75rem; color: #666; margin-top: 4px;">Around the clock protection</p>
+                    </div>
+                    <div class="stat">
+                        <strong>99%</strong>
+                        <span>Evidence Integrity</span>
+                        <p style="font-size: 0.75rem; color: #666; margin-top: 4px;">Legally admissible logs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="dashboard-tilt glass-panel">
+                    <div class="dash-header">
+                        <div class="traffic-lights">
+                            <span class="red"></span><span class="yellow"></span><span class="green"></span>
+                        </div>
+                        <div class="dash-title">Active Protection Monitor</div>
+                    </div>
+                    <div class="dash-grid">
+                        <div class="dash-card">
+                            <div class="icon-box warning">⚠️</div>
+                            <div class="dash-info">
+                                <span>Threat Detected</span>
+                                <strong>Coordinated Bot Attack</strong>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="icon-box success">🛡️</div>
+                            <div class="dash-info">
+                                <span>SHE-guard</span>
+                                <strong>Active & Filtering</strong>
+                            </div>
+                        </div>
+                        <div class="dash-chart">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 50%"></div>
+                            <div class="bar highlight" style="height: 90%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Bento Grid -->
+    <section id="solutions" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Comprehensive Protection</span>
+                <h2>One Platform.<br>Complete Solutions.</h2>
+                <p style="color: #888; margin-top: 1rem; font-size: 1.1rem;">A unified ecosystem designed to handle the
+                    complexity of modern digital threats.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- 1. Dashboard -->
+                <div class="bento-card span-2" id="dashboard">
+                    <div class="icon-sm">📊</div>
+                    <h4>Centralized Dashboard</h4>
+                    <p>Visibility is the first step to digital victory. Monitor your safety perimeter with real-time
+                        metrics and live threat alerts.</p>
+                    <ul class="feature-list">
+                        <li>Real-time threat detection & scoring</li>
+                        <li>Case progress tracking via visual milestones</li>
+                        <li>Unified view of all connected social accounts</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Report Incident -->
+                <div class="bento-card span-2" id="report">
+                    <div class="icon-sm">🚨</div>
+                    <h4>Smart Reporting Wizard</h4>
+                    <p>File legally-recognized complaints in minutes. Our AI-guided wizard ensures you capture every
+                        critical detail for investigation.</p>
+                    <ul class="feature-list">
+                        <li>Automatic platform-specific evidence capture</li>
+                        <li>Secure forensic-grade report packaging</li>
+                        <li>Direct integration with national cyber cells</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Chat with Sakhi -->
+                <div class="bento-card span-2" id="chat">
+                    <div class="icon-sm">💬</div>
+                    <h4>Sakhi AI Companion</h4>
+                    <p>Empathetic AI support available 24/7. Whether you need emotional reassurance or step-by-step
+                        guidance during a crisis.</p>
+                    <ul class="feature-list">
+                        <li>AI-driven emotional first aid sessions</li>
+                        <li>Multilingual support (English & Hindi)</li>
+                        <li>Safe-exit and emergency distress detection</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Evidence Vault -->
+                <div class="bento-card" id="vault">
+                    <div class="icon-sm">🔐</div>
+                    <h4>Evidence Vault</h4>
+                    <p>Tamper-proof storage for digital evidence. Every file is cryptographically sealed to ensure it
+                        holds up in court.</p>
+                    <ul class="feature-list">
+                        <li>Blockchain-verified audit logs</li>
+                        <li>Metadata & timestamp preservation</li>
+                    </ul>
+                </div>
+
+                <!-- 5. Legal Guidance -->
+                <div class="bento-card" id="legal">
+                    <div class="icon-sm">⚖️</div>
+                    <h4>Legal Guidance</h4>
+                    <p>Navigate complex laws with ease. Generate legal notices and understand your rights under the IT
+                        Act and IPC.</p>
+                    <ul class="feature-list">
+                        <li>Automatic legal notice generation</li>
+                        <li>Simplified IPC/IT Act databases</li>
+                    </ul>
+                </div>
+
+                <!-- 6. SHE-Guard Pro -->
+                <div class="bento-card span-2 she-guard-card highlight-glow" id="she-guard">
+                    <div class="icon-sm">🛡️</div>
+                    <h4>SHE-Guard Pro Protocol</h4>
+                    <p>The ultimate shield for high-risk targets. Activate advanced filtering to stop mass harassment
+                        and bot-driven attacks instantly.</p>
+                    <ul class="feature-list">
+                        <li>Coordinated bot attack detection</li>
+                        <li>Mass-harassment content filtering</li>
+                        <li>Priority escalation to platform safety teams</li>
+                    </ul>
+                </div>
+
+                <!-- 7. Mental Wellness -->
+                <div class="bento-card span-2 highlight-green" id="mental-health">
+                    <div class="icon-sm">🧠</div>
+                    <h4>Mental Wellness Hub</h4>
+                    <p>Healing is just as important as justice. Access trauma-informed resources and tools to help you
+                        reclaim your mental peace.</p>
+                    <ul class="feature-list">
+                        <li>Network of qualified cyber-trauma therapists</li>
+                        <li>Guided breathing & grounding exercises</li>
+                        <li>Anonymous survivor support communities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <h3>Digi SHE-ild</h3>
+                    <p>&copy; 2026. Empowering a safer internet.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Feature Details Modal -->
+    <div id="feature-modal" class="modal-backdrop">
+        <div class="modal-content glass-panel">
+
+            <div class="modal-body">
+                <div class="modal-icon"></div>
+                <h3 class="modal-title"></h3>
+                <p class="modal-description"></p>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="./src/main.js"></script>
+</body>
+
+</html>

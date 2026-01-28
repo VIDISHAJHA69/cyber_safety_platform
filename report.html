@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident | Digi SHE-ild</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+        .report-container {
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #222;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .step.active {
+            background: var(--color-accent-primary);
+            border-color: var(--color-accent-primary);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 45, 85, 0.4);
+        }
+
+        .step.completed {
+            background: #111;
+            border-color: var(--color-accent-primary);
+            color: var(--color-accent-primary);
+        }
+
+        .form-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .platform-option {
+            background: #1A1A1A;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .platform-option:hover,
+        .platform-option.selected {
+            background: rgba(255, 45, 85, 0.1);
+            border-color: var(--color-accent-primary);
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: #111;
+            border: 1px solid #333;
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-primary);
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #5856D6, #FF2D55);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .file-drop-zone {
+            border: 2px dashed #333;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-drop-zone:hover {
+            border-color: var(--color-accent-primary);
+            background: rgba(255, 45, 85, 0.05);
+        }
+
+        .nav-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Success Animation */
+        .success-circle {
+            width: 80px;
+            height: 80px;
+            background: #32D74B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 2rem;
+            box-shadow: 0 0 40px rgba(50, 215, 75, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Simple Header -->
+    <header style="padding: 1.5rem; position: fixed; top: 0; width: 100%; z-index: 100;">
+        <div class="container">
+            <a href="dashboard.html"
+                style="display: flex; align-items: center; gap: 0.5rem; color: #777; font-weight: 500;">
+                <span>←</span> Back to Dashboard
+            </a>
+        </div>
+    </header>
+
+    <div class="report-container">
+
+        <div class="step-indicator">
+            <div class="step active" id="step1-ind">1</div>
+            <div class="step" id="step2-ind">2</div>
+            <div class="step" id="step3-ind">3</div>
+            <div class="step" id="step4-ind">✓</div>
+        </div>
+
+        <div class="form-card">
+
+            <!-- Step 1: Platform & Type -->
+            <div class="form-step active" id="step1">
+                <h2>Where did it happen?</h2>
+                <p style="color: #777; margin-bottom: 2rem;">Select the platform where the incident occurred.</p>
+
+                <div class="platform-grid">
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">📸</span>
+                        Instagram
+                    </div>
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">🐦</span>
+                        Twitter / X
+                    </div>
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">💬</span>
+                        WhatsApp
+                    </div>
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">👤</span>
+                        Facebook
+                    </div>
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">👻</span>
+                        Snapchat
+                    </div>
+                    <div class="platform-option" onclick="selectPlatform(this)">
+                        <span class="platform-icon">🔗</span>
+                        Other
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Type of Abuse</label>
+                    <select class="form-input">
+                        <option>Cyberbullying & Harassment</option>
+                        <option>Privacy Violation / Doxxing</option>
+                        <option>Impersonation</option>
+                        <option>Deepfake / AI Manipulation</option>
+                        <option>Hate Speech</option>
+                        <option>Stalking</option>
+                    </select>
+                </div>
+
+                <div class="nav-btns" style="justify-content: flex-end;">
+                    <button class="btn btn-primary" onclick="nextStep(2)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Details & AI Check -->
+            <div class="form-step" id="step2">
+                <div class="ai-badge">✨ AI Abuse Detection Active</div>
+                <h2>What happened?</h2>
+                <p style="color: #777; margin-bottom: 2rem;">Describe the incident. Our AI will help categorize
+                    severity.</p>
+
+                <div class="form-group">
+                    <label class="form-label">Incident Description</label>
+                    <textarea class="form-textarea" rows="5"
+                        placeholder="He sent me threatening messages saying..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Suspect Profile URL / Username (Optional)</label>
+                    <input type="text" class="form-input" placeholder="@username">
+                </div>
+
+                <div class="nav-btns">
+                    <button class="btn btn-outline" onclick="nextStep(1)">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Evidence -->
+            <div class="form-step" id="step3">
+                <h2>Secure Evidence Vault</h2>
+                <p style="color: #777; margin-bottom: 2rem;">Upload screenshots, recordings, or PDFs. We will hash and
+                    timestamp them for legal validity.</p>
+
+                <div class="file-drop-zone">
+                    <span style="font-size: 2.5rem;">📂</span>
+                    <p style="margin: 1rem 0;">Drag & Drop files here or click to browse</p>
+                    <p style="color: #555; font-size: 0.85rem;">Supported: JPG, PNG, MP4, PDF (Max 50MB)</p>
+                </div>
+
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label class="form-label" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" style="width: auto;">
+                        I certify that this evidence is authentic and unaltered.
+                    </label>
+                </div>
+
+                <div class="nav-btns">
+                    <button class="btn btn-outline" onclick="nextStep(2)">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(4)">Submit Report</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Success -->
+            <div class="form-step" id="step4" style="text-align: center; padding: 2rem 0;">
+                <div class="success-circle">✓</div>
+                <h2>Report Filed Successfully</h2>
+                <p style="color: #ccc; max-width: 400px; margin: 1rem auto;">Case ID: <strong>#SHE-2026-8842</strong>.
+                    <br>Your evidence has been encrypted and secured.</p>
+
+                <div
+                    style="background: #1A1A1A; border-radius: 12px; padding: 1.5rem; margin: 2rem 0; text-align: left;">
+                    <h4 style="margin-bottom: 1rem;">Recommended Next Steps:</h4>
+                    <ul class="feature-list" style="margin-top: 0;">
+                        <li>block the user immediately on Instagram.</li>
+                        <li>Activate SHE-guard to filter incoming messages.</li>
+                        <li>Legal notice draft is ready for review.</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">Return to
+                    Dashboard</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+
+            // Show current step
+            document.getElementById('step' + step).classList.add('active');
+
+            // Update indicators
+            for (let i = 1; i <= step; i++) {
+                const ind = document.getElementById('step' + i + '-ind');
+                if (ind) {
+                    if (i === step) ind.classList.add('active');
+                    else ind.classList.add('completed');
+                }
+            }
+        }
+
+        function selectPlatform(el) {
+            document.querySelectorAll('.platform-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+    </script>
+</body>
+
+</html>
